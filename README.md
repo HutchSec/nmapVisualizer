@@ -1,140 +1,45 @@
 # nmapVisualizer
 
-A lightweight, browser-based tool for visualizing Nmap scan results in a structured, human-readable format.
-
-This project provides a simple HTML interface for parsing and displaying Nmap output, making it easier to analyze hosts, ports, and services without manually digging through raw scan data.
-
----
-
-## Overview
-
-`nmapVisualizer` is a standalone HTML application designed to transform Nmap scan results into an interactive and readable format directly in your browser.
-
-It is ideal for:
-
-* Penetration testers
-* Security researchers
-* Network administrators
-* Anyone working with Nmap output
-
-No backend, installation, or dependencies are required — just open the file and use it.
-
----
-
-## Features
-
-* Parses Nmap scan output for easy analysis
-* Displays hosts, open ports, and services in a structured layout
-* Fully client-side (no data leaves your browser)
-* Simple and fast — no setup required
-* Portable single-file tool
-
----
-
-## Requirements
-
-* A modern web browser (Chrome, Firefox, Edge, etc.)
-* Nmap scan output (typically XML or compatible format)
-
----
+A single HTML file for reviewing Nmap results in the browser. Load a scan and you get a per-host breakdown, a service inventory across the whole scan, a diff against a second scan, and exports you can drop into notes or a report.
 
 ## Usage
 
-1. Run an Nmap scan and save the output:
+1. Run Nmap and save the output in any of the supported formats:
 
    ```bash
-   nmap -oX scan.xml <target>
+   nmap -sC -sV -oA results 10.10.10.0/24
    ```
 
-2. Open the visualizer:
+2. Open `nmapVisualizer.html` in a browser.
+3. Drag in a file, pick one with the file picker, or paste the output into the text box and click **Parse**.
 
-   * Open `nmapVisualizer.html` in your browser
+To try it without a scan, use one of the built-in demo datasets.
 
-3. Load your scan:
+## Supported input
 
-   * Paste or upload your Nmap output (depending on UI)
-   * View parsed results instantly
+| Format   | Nmap flag | File extension |
+|----------|-----------|----------------|
+| XML      | `-oX`     | `.xml`         |
+| Normal   | `-oN`     | `.nmap`, `.txt` |
+| Grepable | `-oG`     | `.gnmap`       |
 
----
+The format is detected automatically.
 
-## Example Workflow
+## Features
 
-```bash
-nmap -sC -sV -oX results.xml 10.10.10.10
-```
+- **Hosts:** each host with its ports, services, versions, and OS guess, plus a port heatmap. Filter ports by open, filtered, or closed.
+- **Analysis:** open services grouped by service and version, showing which hosts run each one.
+- **Diff:** load a second scan to see which hosts and ports were added, removed, or changed.
+- **Search:** match on IP, hostname, OS, port, port range (`1-1024`), service, version, or state. Quick filters for common ports and services.
+- **Annotations:** add notes to a port and mark hosts as reviewed or exploited.
+- **Export:** CSV, Markdown, an executive summary, or a single-host report. Copy to clipboard or download.
 
-Then:
+## Privacy
 
-* Open the HTML file
-* Load `results.xml`
-* Explore hosts, ports, and services visually
+Parsing happens entirely in the browser. Scan data is never uploaded. Annotations are saved in the browser's `localStorage` under the key `nmap_ann`, so they persist between visits on the same machine. Clear site data to remove them.
 
----
-
-## How It Works
-
-* Parses Nmap XML data in the browser using JavaScript
-* Converts raw scan data into structured objects
-* Renders results dynamically in the UI
-
-Because everything runs client-side, your scan data remains private and is never uploaded.
-
----
-
-## Project Structure
-
-```
-nmapVisualizer.html   # Main application file
-```
-
----
-
-## Use Cases
-
-* Quickly reviewing scan results during engagements
-* Demonstrating findings in a cleaner format
-* Reducing time spent parsing raw Nmap output
-* Lightweight alternative to heavier reporting tools
-
----
-
-## Limitations
-
-* Designed for standard Nmap output formats
-* May not support all edge-case scan configurations
-* UI functionality depends on browser compatibility
-
----
+The page loads its fonts from Google Fonts. If you need it fully offline, it still works without them and falls back to system fonts.
 
 ## License
 
-MIT License
-
-Copyright (c) 2025
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to:
-
-* Use
-* Copy
-* Modify
-* Merge
-* Publish
-* Distribute
-* Sublicense
-* Sell copies of the Software
-
-subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
----
-
-## Disclaimer
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO:
-
-* MERCHANTABILITY
-* FITNESS FOR A PARTICULAR PURPOSE
-* NONINFRINGEMENT
-
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+MIT. See [LICENSE](LICENSE).

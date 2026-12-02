@@ -1,0 +1,11 @@
+# Exported reports and scan files
+*.xml
+*.nmap
+*.gnmap
+nmap_export.*
+
+# OS and editor files
+.DS_Store
+*.swp
+.vscode/
+.idea/
